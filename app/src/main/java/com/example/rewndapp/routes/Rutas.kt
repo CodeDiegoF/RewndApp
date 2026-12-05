@@ -1,5 +1,7 @@
 package com.example.rewndapp.routes
 
+import androidx.navigation.NavDestination
+
 object Rutas {
     const val AUTH = "auth"
 
@@ -13,8 +15,27 @@ object Rutas {
     const val ANADIR = "anadir"
     const val ELIMINAR = "eliminar/{id}"
     const val EDITAR = "editar/{id}"
+    const val PERFIL = "perfil"
 
     fun detalle(id: String) = "detalle/$id"
     fun eliminar(id: String) = "eliminar/$id"
     fun editar(id: String) = "editar/$id"
+
+
+    data class Seccion(val ruta: String, val nombre: String, val icono: Int)
+
+    val secciones = listOf(
+        Seccion(BIBLIOTECA, "Biblioteca", com.example.rewndapp.R.drawable.ic_biblioteca),
+        Seccion(PERFIL, "Perfil", com.example.rewndapp.R.drawable.ic_perfil)
+    )
+
+    fun NavDestination?.esSeccion(seccion: Seccion): Boolean =
+        this?.route == seccion.ruta
+
+    fun NavDestination?.esNivelSuperior(): Boolean =
+        secciones.any { this.esSeccion(it) }
+
+    // las utilizaré para poner la flecha de volver
+    val RUTAS_DETALLE = listOf(DETALLE, ANADIR, EDITAR, ELIMINAR)
+
 }

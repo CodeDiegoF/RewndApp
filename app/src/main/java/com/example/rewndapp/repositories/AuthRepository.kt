@@ -11,6 +11,9 @@ import com.google.firebase.auth.auth
 
 object AuthRepository {
 
+    fun correo(): String {
+        return auth.currentUser?.email ?: ""
+    }
     private val auth = Firebase.auth
 
     fun login(email: String, password: String, onResultado: (AuthResult) -> Unit) {
