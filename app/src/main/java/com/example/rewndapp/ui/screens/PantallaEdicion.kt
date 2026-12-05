@@ -80,243 +80,218 @@ fun PantallaEdicion(
     LaunchedEffect(estado, temporada, terminada) {
         onLimpiarError()
     }
-    Scaffold(
-        containerColor = Fondo,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        IconButton(onClick = onVolver) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_atras),
-                                contentDescription = "Volver",
-                                tint = Color.White
-                            )
-                        }
-                        Text("Editar ${serie.titulo}")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Fondo,
-                    titleContentColor = Color.White
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Fondo)
+            .padding(16.dp)
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Progreso:", color = Color.White, fontWeight = FontWeight.Bold)
+
+        Text(
+            "Estado en mi biblioteca:",
+            color = Color.White,
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            OutlinedButton(
+                onClick = { estado = Estado.VIENDO },
+                modifier = Modifier.weight(1f),
+                shape = RectangleShape,
+                contentPadding = PaddingValues(horizontal = 4.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (estado == Estado.VIENDO) Naranja else FondoCaratula
                 )
-            )
-        },
-        bottomBar = { BarraInferior() }
-    ) { paddingValues ->
+            ) {
+                Text(
+                    color = if (estado == Estado.VIENDO) Color.Black else Color.White,
+                    text = "Viendo"
+                )
+            }
+            OutlinedButton(
+                onClick = { estado = Estado.POR_VER },
+                shape = RectangleShape,
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 4.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (estado == Estado.POR_VER) Naranja else FondoCaratula
+                )
+            ) {
+                Text(
+                    color = Color.White,
+                    text = "Por ver"
+                )
+            }
+            OutlinedButton(
+                onClick = { estado = Estado.COMPLETADA },
+                shape = RectangleShape,
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 4.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (estado == Estado.COMPLETADA) Naranja else FondoCaratula
+                )
+            ) {
+                Text(
+                    color = if (estado == Estado.COMPLETADA) Color.Black else Color.White,
+                    text = "Completada"
+                )
+            }
+        }
+
+        Text("Temporada", color = Color.White, fontWeight = FontWeight.Bold)
+        Box {
+            OutlinedButton(
+                onClick = { desplegado = true },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
+                colors = ButtonDefaults.buttonColors(containerColor = FondoCaratula)
+            ) {
+                Text("T$temporada", color = Color.White, modifier = Modifier.weight(1f))
+                Icon(
+                    Icons.Default.ArrowDropDown,
+                    contentDescription = "Elegir temporada",
+                    tint = Color.White
+                )
+            }
+
+            DropdownMenu(
+                expanded = desplegado,
+                onDismissRequest = { desplegado = false }
+            ) {
+                for (numero in 1..serie.totalTemporadas) {
+                    DropdownMenuItem(
+                        text = { Text("T$numero") },
+                        onClick = {
+                            temporada = numero
+                            desplegado = false
+                        }
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedButton(
+                onClick = { terminada = true },
+                modifier = Modifier.weight(1f),
+                shape = RectangleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (terminada) Naranja else FondoCaratula
+                )
+            ) {
+                Text(
+                    color = if (terminada) Color.Black else Color.White,
+                    text = "Terminada"
+                )
+            }
+            OutlinedButton(
+                onClick = { terminada = false },
+                modifier = Modifier.weight(1f),
+                shape = RectangleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (!terminada) Naranja else FondoCaratula
+                )
+            ) {
+                Text(
+                    color = if (!terminada) Color.Black else Color.White,
+                    text = "En curso"
+                )
+            }
+        }
+
+        if (error != null) {
+            Text(error, color = Color(0xFFFF6B6B), fontSize = 14.sp)
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .background(FondoTarjeta)
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_aviso),
+                    contentDescription = "Ver spoiler",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+                Text(
+                    "Ver spoiler: revela un comentario de una temporada sin terminar sin cambiar tu progreso.",
+                    color = Color.White,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .background(FondoTarjeta)
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Icon(Icons.Default.Info, contentDescription = null, tint = Color.White)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Tu límite sin spoiler", fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        "Solo verás comentarios de temporadas terminadas. Si marcas una temporada como terminada, desbloquearás sus comentarios.",
+                        fontSize = 14.sp,
+                        color = TextoSecundario
+                    )
+                }
+            }
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = Fondo)
-                .padding(paddingValues)
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(16.dp),
         ) {
-            Text("Progreso:", color = Color.White, fontWeight = FontWeight.Bold)
-
-            Text("Estado en mi biblioteca:",
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp
-            )
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedButton(
-                    onClick = { estado = Estado.VIENDO },
+                    onClick = { onGuardar(estado, temporada, terminada) },
                     modifier = Modifier.weight(1f),
                     shape = RectangleShape,
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (estado == Estado.VIENDO) Naranja else FondoCaratula
-                    )
+                    colors = ButtonDefaults.buttonColors(containerColor = Naranja)
                 ) {
-                    Text(
-                        color = if (estado == Estado.VIENDO) Color.Black else Color.White,
-                        text = "Viendo"
-                    )
+                    Text(color = Color.Black, text = "Guardar cambios")
                 }
                 OutlinedButton(
-                    onClick = { estado = Estado.POR_VER },
-                    shape = RectangleShape,
+                    onClick = onVolver,
                     modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (estado == Estado.POR_VER) Naranja else FondoCaratula
-                    )
-                ) {
-                    Text(
-                        color = Color.White,
-                        text = "Por ver"
-                    )
-                }
-                OutlinedButton(
-                    onClick = { estado = Estado.COMPLETADA },
-                    shape = RectangleShape,
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (estado == Estado.COMPLETADA) Naranja else FondoCaratula
-                    )
-                ) {
-                    Text(
-                        color = if (estado == Estado.COMPLETADA) Color.Black else Color.White,
-                        text = "Completadas"
-                    )
-                }
-            }
-
-            Text("Temporada", color = Color.White, fontWeight = FontWeight.Bold)
-            Box {
-                OutlinedButton(
-                    onClick = { desplegado = true },
-                    modifier = Modifier.fillMaxWidth(),
                     shape = RectangleShape,
                     colors = ButtonDefaults.buttonColors(containerColor = FondoCaratula)
                 ) {
-                    Text("T$temporada", color = Color.White, modifier = Modifier.weight(1f))
-                    Icon(
-                        Icons.Default.ArrowDropDown,
-                        contentDescription = "Elegir temporada",
-                        tint = Color.White
-                    )
-                }
-
-                DropdownMenu(
-                    expanded = desplegado,
-                    onDismissRequest = { desplegado = false }
-                ) {
-                    for (numero in 1..serie.totalTemporadas) {
-                        DropdownMenuItem(
-                            text = { Text("T$numero") },
-                            onClick = {
-                                temporada = numero
-                                desplegado = false
-                            }
-                        )
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = { terminada = true },
-                    modifier = Modifier.weight(1f),
-                    shape = RectangleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (terminada) Naranja else FondoCaratula
-                    )
-                ) {
-                    Text(
-                        color = if (terminada) Color.Black else Color.White,
-                        text = "Terminada"
-                    )
-                }
-                OutlinedButton(
-                    onClick = { terminada = false },
-                    modifier = Modifier.weight(1f),
-                    shape = RectangleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (!terminada) Naranja else FondoCaratula
-                    )
-                ) {
-                    Text(
-                        color = if (!terminada) Color.Black else Color.White,
-                        text = "En curso"
-                    )
-                }
-            }
-
-            if (error != null) {
-                Text(error, color = Color(0xFFFF6B6B), fontSize = 14.sp)
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .background(FondoTarjeta)
-            ){
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_aviso),
-                        contentDescription = "Ver spoiler",
-                        tint = Color.White,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Text(
-                        "Ver spoiler: revela un comentario de una temporada sin terminar sin cambiar tu progreso.",
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .background(FondoTarjeta)
-            ){
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
-                ) {
-                    Icon(Icons.Default.Info, contentDescription = null, tint = Color.White)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("Tu límite sin spoiler", fontWeight = FontWeight.Bold, color = Color.White)
-                        Text(
-                            "Solo verás comentarios de temporadas terminadas. Si marcas una temporada como terminada, desbloquearás sus comentarios.",
-                            fontSize = 14.sp,
-                            color = TextoSecundario
-                        )
-                    }
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    OutlinedButton(
-                        onClick = { onGuardar(estado, temporada, terminada) },
-                        modifier = Modifier.weight(1f),
-                        shape = RectangleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = Naranja)
-                    ) {
-                        Text(color = Color.Black, text = "Guardar cambios")
-                    }
-                    OutlinedButton(
-                        onClick = onVolver,
-                        modifier = Modifier.weight(1f),
-                        shape = RectangleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = FondoCaratula)
-                    ) {
-                        Text(color = Color.White, text = "Cancelar")
-                    }
+                    Text(color = Color.White, text = "Cancelar")
                 }
             }
         }
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable

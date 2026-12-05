@@ -49,91 +49,58 @@ fun PantallaBorrado(
     onConfirmar: () -> Unit,
     onCancelar: () -> Unit
 ) {
-    Scaffold(
-        containerColor = Fondo,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        IconButton(onClick = onCancelar) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_atras),
-                                contentDescription = "Volver",
-                                tint = Color.White
-                            )
-                        }
 
-                        Text("Eliminar de mi biblioteca")
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
 
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_delete),
-                            contentDescription = "Borrar serie",
-                            tint = Color.White
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Fondo,
-                    titleContentColor = Color.White
-                )
-            )
-        },
-        bottomBar = { BarraInferior() }
-    ) { paddingValues ->
+        Text(
+            "¿Eliminar ${serie.titulo} de tu biblioteca?",
+            color = Color.White,
+            fontSize = 20.sp
+        )
+
+        SerieABorrar(serie = serie)
+
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxWidth()
+                .background(FondoTarjeta)
+                .padding(16.dp)
         ) {
-
+            Text("No se puede deshacer", fontWeight = FontWeight.Bold, color = Color.White)
             Text(
-                "¿Eliminar ${serie.titulo} de tu biblioteca?",
-                color = Color.White,
-                fontSize = 20.sp
+                "Podrás volver a añadir ${serie.titulo}, pero tendrás que marcar de nuevo las temporadas como terminadas o en curso.",
+                fontSize = 14.sp,
+                color = TextoSecundario
             )
+        }
 
-            SerieABorrar(serie = serie)
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(FondoTarjeta)
-                    .padding(16.dp)
-            ) {
-                Text("No se puede deshacer", fontWeight = FontWeight.Bold, color = Color.White)
-                Text(
-                    "Podrás volver a añadir ${serie.titulo}, pero tendrás que marcar de nuevo las temporadas como terminadas o en curso.",
-                    fontSize = 14.sp,
-                    color = TextoSecundario
-                )
-            }
-
-            OutlinedButton(
-                onClick = onConfirmar,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RectangleShape,
-                colors = ButtonDefaults.buttonColors(containerColor = Naranja)
-            ) {
-                Text(color = Color.Black, text = "Sí, eliminar de mi biblioteca")
-            }
-            OutlinedButton(
-                onClick = onCancelar,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RectangleShape,
-                colors = ButtonDefaults.buttonColors(containerColor = FondoCaratula)
-            ) {
-                Text(color = Color.White, text = "Cancelar y conservar")
-            }
+        OutlinedButton(
+            onClick = onConfirmar,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RectangleShape,
+            colors = ButtonDefaults.buttonColors(containerColor = Naranja)
+        ) {
+            Text(color = Color.Black, text = "Sí, eliminar de mi biblioteca")
+        }
+        OutlinedButton(
+            onClick = onCancelar,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RectangleShape,
+            colors = ButtonDefaults.buttonColors(containerColor = FondoCaratula)
+        ) {
+            Text(color = Color.White, text = "Cancelar y conservar")
         }
     }
 }
+
 
 @Composable
 fun SerieABorrar(serie: Serie) {
@@ -167,9 +134,22 @@ fun SerieABorrar(serie: Serie) {
             Column(
                 modifier = Modifier.weight(1f)
             ) {
-                Text(serie.titulo, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                Text("${serie.estado.texto} · ${serie.progreso}", fontSize = 13.sp, color = TextoSecundario)
-                Text("Comentarios visibles: $comentariosVisibles", fontSize = 13.sp, color = TextoSecundario)
+                Text(
+                    serie.titulo,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Text(
+                    "${serie.estado.texto} · ${serie.progreso}",
+                    fontSize = 13.sp,
+                    color = TextoSecundario
+                )
+                Text(
+                    "Comentarios visibles: $comentariosVisibles",
+                    fontSize = 13.sp,
+                    color = TextoSecundario
+                )
             }
         }
     }
