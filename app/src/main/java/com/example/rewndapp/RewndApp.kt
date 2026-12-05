@@ -148,22 +148,22 @@ fun RewndApp(
                             irASeccion(seccion.ruta)
                         }
                     )
-                    NavigationDrawerItem(
-                        label = { Text("Cerrar sesión") },
-                        icon = {
-                            Icon(
-                                painterResource(id = R.drawable.ic_logout),
-                                contentDescription = null
-                            )
-                        },
-                        selected = false,
-                        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
-                        onClick = {
-                            scope.launch { drawerState.close() }
-                            authViewModel.onCerrarSesion()
-                        }
-                    )
                 }
+                NavigationDrawerItem(
+                    label = { Text("Cerrar sesión") },
+                    icon = {
+                        Icon(
+                            painterResource(id = R.drawable.ic_logout),
+                            contentDescription = null
+                        )
+                    },
+                    selected = false,
+                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+                    onClick = {
+                        scope.launch { drawerState.close() }
+                        authViewModel.onCerrarSesion()
+                    }
+                )
             }
         }
     ) {
