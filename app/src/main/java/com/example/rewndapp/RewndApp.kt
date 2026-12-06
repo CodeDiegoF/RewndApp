@@ -37,6 +37,7 @@ import com.example.rewndapp.routes.Rutas.ELIMINAR
 import com.example.rewndapp.routes.Rutas.PERFIL
 import com.example.rewndapp.routes.Rutas.esNivelSuperior
 import com.example.rewndapp.routes.Rutas.secciones
+import com.example.rewndapp.ui.barras.BarraInferior
 import com.example.rewndapp.ui.screens.BarraSuperior
 import com.example.rewndapp.ui.screens.PantallaAdicion
 import com.example.rewndapp.ui.screens.PantallaBiblioteca
@@ -72,6 +73,8 @@ fun RewndApp(
 
     val destino = entrada?.destination
     val esNivelSuperior = destino.esNivelSuperior()
+
+    val mostrarBarras = esNivelSuperior || rutaDetalle
 
     fun titulo(ruta: String?): String {
         return when (ruta) {
@@ -169,7 +172,7 @@ fun RewndApp(
     ) {
         Scaffold(
             topBar = {
-                if(esNivelSuperior || rutaDetalle){
+                if(mostrarBarras){
                     BarraSuperior(
                         onAbrirMenu = { scope.launch { drawerState.open() } },
                         onBibioteca = { irASeccion(Rutas.BIBLIOTECA) },
@@ -179,6 +182,15 @@ fun RewndApp(
                         onAtras = { navController.popBackStack() },
                         esNivelSuperior = esNivelSuperior,
                         esBiblioteca = seccionActual == Rutas.BIBLIOTECA
+                    )
+                }
+            },
+            bottomBar = {
+                if(mostrarBarras){
+                    BarraInferior(
+                        seccionActual = seccionActual,
+                        onBiblioteca = { irASeccion(Rutas.BIBLIOTECA) },
+                        onPerfil = { irASeccion(Rutas.PERFIL) }
                     )
                 }
             }
