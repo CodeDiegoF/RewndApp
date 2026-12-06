@@ -48,6 +48,7 @@ import com.example.rewndapp.ui.screens.PantallaLogin
 import com.example.rewndapp.ui.screens.PantallaRecuperar
 import com.example.rewndapp.ui.screens.PantallaRegistro
 import com.example.rewndapp.ui.screens.PantallaSplash
+import com.example.rewndapp.ui.screens.PantallaPerfil
 import com.example.rewndapp.viewmodel.AuthViewModel
 import com.example.rewndapp.viewmodel.SeriesViewModel
 import kotlinx.coroutines.launch
@@ -276,6 +277,14 @@ fun RewndApp(
                     )
                 }
 
+                composable (Rutas.PERFIL){
+                    PantallaPerfil(
+                        correo = correo,
+                        fechaAlta = AuthRepository.fechaAlta(),
+                        series = uiState.seriesList
+                    )
+                }
+
                 composable(Rutas.BIBLIOTECA) {
                     PantallaBiblioteca(
                         textoFiltro = uiState.textoFiltro,
@@ -286,7 +295,7 @@ fun RewndApp(
                         onAnadir = { navController.navigate(Rutas.ANADIR) },
                         onFiltrar = { estado -> viewModel.onFiltrarSeries(estado) },
                         filtroEstado = uiState.estadoSerie,
-                        onCerrarSesion = { authViewModel.onCerrarSesion() }
+                        correo = correo
                     )
                 }
 
