@@ -1,5 +1,6 @@
 package com.example.rewndapp.ui.screens
 
+import android.R.attr.text
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +59,7 @@ import com.example.rewndapp.ui.theme.FondoTarjeta
 import com.example.rewndapp.ui.theme.Naranja
 import com.example.rewndapp.ui.theme.TextoSecundario
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun PantallaBiblioteca(
     textoFiltro: String,
@@ -69,9 +70,9 @@ fun PantallaBiblioteca(
     onAnadir: () -> Unit,
     onFiltrar: (Estado) -> Unit,
     filtroEstado: Estado,
-    onCerrarSesion: () -> Unit = {}
+    correo: String
 ) {
-    var nombre by rememberSaveable { mutableStateOf("") }
+    val usuario = correo.substringBefore("@")
 
     Box(
         modifier = Modifier
@@ -88,7 +89,7 @@ fun PantallaBiblioteca(
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Cabecera(nombre = nombre)
+                    Cabecera(nombre = usuario)
                 }
             }
 

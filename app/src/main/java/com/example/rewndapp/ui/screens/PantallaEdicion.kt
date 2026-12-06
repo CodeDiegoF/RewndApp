@@ -52,7 +52,7 @@ import com.example.rewndapp.ui.theme.FondoTarjeta
 import com.example.rewndapp.ui.theme.Naranja
 import com.example.rewndapp.ui.theme.TextoSecundario
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun PantallaEdicion(
     serie: Serie,
