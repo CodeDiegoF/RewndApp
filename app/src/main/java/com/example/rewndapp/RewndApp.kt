@@ -122,6 +122,7 @@ fun RewndApp(
 
     ModalNavigationDrawer(
         drawerState = drawerState,
+        gesturesEnabled = esNivelSuperior,
         drawerContent = {
             ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.surfaceVariant) {
                 Column(modifier = Modifier.padding(24.dp)) {
@@ -182,7 +183,7 @@ fun RewndApp(
                         titulo = titulo(rutaActual),
                         onAtras = { navController.popBackStack() },
                         esNivelSuperior = esNivelSuperior,
-                        esBiblioteca = seccionActual == Rutas.BIBLIOTECA
+                        esBiblioteca = rutaActual == Rutas.BIBLIOTECA
                     )
                 }
             },
