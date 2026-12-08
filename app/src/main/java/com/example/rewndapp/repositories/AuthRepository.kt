@@ -8,9 +8,15 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.google.firebase.auth.auth
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 object AuthRepository {
 
+    fun correo(): String {
+        return auth.currentUser?.email ?: ""
+    }
     private val auth = Firebase.auth
 
     fun login(email: String, password: String, onResultado: (AuthResult) -> Unit) {
@@ -54,6 +60,13 @@ object AuthRepository {
 
     fun haySesion(): Boolean {
         return auth.currentUser != null
+    }
+
+    // he tenido que buscar como calcular la fecha de alta
+    fun fechaAlta(): String {
+        val milisegundos = auth.currentUser?.metadata?.creationTimestamp ?: return ""
+        val formato = SimpleDateFormat("MMMM 'de' yyyy", Locale.forLanguageTag("es-ES"))
+        return formato.format(Date(milisegundos))
     }
 
     private fun mensajeError(e: Exception?): String {

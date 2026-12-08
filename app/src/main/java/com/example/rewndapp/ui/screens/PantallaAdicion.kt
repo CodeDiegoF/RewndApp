@@ -71,150 +71,131 @@ fun PantallaAdicion(
     onVolver: () -> Unit
 ) {
 
-    Scaffold(
-        containerColor = Fondo,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        IconButton(onClick = onVolver) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_atras),
-                                contentDescription = "Volver",
-                                tint = Color.White
-                            )
-                        }
-                        Text("Añadir Serie")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Fondo,
-                    titleContentColor = Color.White
-                )
-            )
-        },
-        bottomBar = { BarraInferior() }
-    ) { paddingValues ->
-
-        Box(
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Fondo)
+    ) {
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(color = Fondo)
-        ){
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
 
-                item{
-                    OutlinedTextField(
-                        value = textoBusqueda,
-                        onValueChange = { texto -> onBuscar(texto)},
-                        placeholder = { Text("Buscar nueva serie", color = TextoSecundario) },
-                        leadingIcon = {
-                            Icon(Icons.Default.Search, contentDescription = "Buscar", tint = Color.White)
-                        },
-                        trailingIcon = {
-                            if (textoBusqueda.isNotEmpty()) {
-                                IconButton(onClick = { onBuscar("") }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Limpiar", tint = Color.White)
-                                }
-                            }
-                        },
-                        singleLine = true,
-                        textStyle = TextStyle(color = Color.White),
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                    )
-                }
-
-                if (textoBusqueda.isNotBlank()){
-                    item {
-                        val textoResultados = if (resultados.isEmpty()) {
-                            "No se han encontrado series"
-                        } else {
-                            "${resultados.size} resultados"
-                        }
-                        Text(
-                            textoResultados,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 16.dp)
+            item {
+                OutlinedTextField(
+                    value = textoBusqueda,
+                    onValueChange = { texto -> onBuscar(texto) },
+                    placeholder = { Text("Buscar nueva serie", color = TextoSecundario) },
+                    leadingIcon = {
+                        Icon(
+                            Icons.Default.Search,
+                            contentDescription = "Buscar",
+                            tint = Color.White
                         )
-                    }
-                }
-
-                items(resultados, key = { it.id }) { serie ->
-                    SerieEncontrada(
-                        serie = serie,
-                        onClick = { onSeleccionar(serie) },
-                        seleccionada = serie.id == serieEncontrada?.id
-                    )
-                }
-
-
-                if (serieEncontrada != null) {
-                    item {
-                        Text(
-                            text = "${serieEncontrada?.titulo} - Serie seleccionada",
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 16.dp)
-                        )
-                        Text(
-                            text = "${serieEncontrada?.sinopsis}",
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 16.dp)
-                        )
-                    }
-
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .background(FondoTarjeta)
-                        ) {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
-                            ) {
-                                Text(
-                                    text = "Protección por temporadas",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
-                                )
-                                Text(
-                                    text = "En «Por ver» no hay temporadas terminadas: todos" +
-                                            "sus comentarios están ocultos. Puedes revelar cada" +
-                                            "comentario con «Ver spoiler».",
-                                    fontSize = 14.sp,
-                                    color = Color.White
+                    },
+                    trailingIcon = {
+                        if (textoBusqueda.isNotEmpty()) {
+                            IconButton(onClick = { onBuscar("") }) {
+                                Icon(
+                                    Icons.Default.Close,
+                                    contentDescription = "Limpiar",
+                                    tint = Color.White
                                 )
                             }
                         }
+                    },
+                    singleLine = true,
+                    textStyle = TextStyle(color = Color.White),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                )
+            }
+
+            if (textoBusqueda.isNotBlank()) {
+                item {
+                    val textoResultados = if (resultados.isEmpty()) {
+                        "No se han encontrado series"
+                    } else {
+                        "${resultados.size} resultados"
                     }
+                    Text(
+                        textoResultados,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+            }
+
+            items(resultados, key = { it.id }) { serie ->
+                SerieEncontrada(
+                    serie = serie,
+                    onClick = { onSeleccionar(serie) },
+                    seleccionada = serie.id == serieEncontrada?.id
+                )
+            }
+
+
+            if (serieEncontrada != null) {
+                item {
+                    Text(
+                        text = "${serieEncontrada?.titulo} - Serie seleccionada",
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                    Text(
+                        text = "${serieEncontrada?.sinopsis}",
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                 }
 
                 item {
-                    OutlinedButton(
-                        onClick = onAnadir,
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
-                        shape = RectangleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = Naranja)
-                    ){
-                        Text(
-                            color = Color.Black,
-                            text = " + Añadir serie"
-                        )
+                            .padding(horizontal = 16.dp)
+                            .background(FondoTarjeta)
+                    ) {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                        ) {
+                            Text(
+                                text = "Protección por temporadas",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                            Text(
+                                text = "En «Por ver» no hay temporadas terminadas: todos" +
+                                        "sus comentarios están ocultos. Puedes revelar cada" +
+                                        "comentario con «Ver spoiler».",
+                                fontSize = 14.sp,
+                                color = Color.White
+                            )
+                        }
                     }
+                }
+            }
+
+            item {
+                OutlinedButton(
+                    onClick = onAnadir,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    shape = RectangleShape,
+                    colors = ButtonDefaults.buttonColors(containerColor = Naranja)
+                ) {
+                    Text(
+                        color = Color.Black,
+                        text = " + Añadir serie"
+                    )
                 }
             }
         }
