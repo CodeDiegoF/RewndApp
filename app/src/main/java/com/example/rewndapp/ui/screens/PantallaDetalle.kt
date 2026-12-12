@@ -155,6 +155,94 @@ fun PantallaDetalle(
     }
 }
 
+@Composable
+fun PantallaDetalleEstreno(
+    serie: Serie,
+    onVolver: () -> Unit,
+    yaEnBiblioteca: Boolean,
+    onAnadir: () -> Unit
+) {
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Fondo)
+            .padding(16.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = Fondo)
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp)
+                .padding(bottom = 80.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 110.dp, height = 150.dp)
+                        .background(FondoCaratula),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AsyncImage(
+                        model = serie.imagen,
+                        contentDescription = "Carátula de ${serie.titulo}",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(serie.titulo, fontSize = 32.sp, color = Color.White)
+                    Text(serie.pais, fontSize = 14.sp, color = TextoSecundario)
+                    Text(
+                        "${serie.totalTemporadas} temporadas · ${serie.episodios} episodios",
+                        fontSize = 14.sp,
+                        color = TextoSecundario
+                    )
+                    Text(serie.idioma, fontSize = 14.sp, color = TextoSecundario)
+                }
+            }
+
+            Text(serie.generos, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(serie.sinopsis, fontSize = 16.sp, color = TextoSecundario)
+
+            Text("Ver Trailer", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(160.dp)
+                    .background(FondoTarjeta),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Tráiler", color = TextoSecundario)
+            }
+
+            OutlinedButton(
+                onClick = onAnadir,
+                enabled = !yaEnBiblioteca,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RectangleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Naranja,
+                    disabledContainerColor = FondoCaratula
+                )
+            ) {
+                Text(
+                    color = if (yaEnBiblioteca) TextoSecundario else Color.Black,
+                    fontSize = 16.sp,
+                    text = if (yaEnBiblioteca) "Ya está en tu biblioteca" else "Añadir a la biblioteca"
+                )
+            }
+
+        }
+    }
+}
+
 
 @Preview(showBackground = true)
 @Composable
