@@ -1,10 +1,11 @@
-package com.example.rewndapp.ui.screens
+package com.example.rewndapp.ui.barras
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
@@ -33,6 +34,7 @@ fun BarraSuperior(
     onAbrirMenu: () -> Unit,
     onBibioteca: () -> Unit,
     onPerfil: () -> Unit,
+    onEstrenos: () -> Unit,
     onCerrarSesion: () -> Unit,
     titulo: String,
     onAtras: () -> Unit,
@@ -79,6 +81,13 @@ fun BarraSuperior(
             }
         },
         actions = {
+
+            if (!esBiblioteca) {
+                IconButton(onClick = onBibioteca) {
+                    Icon(Icons.Default.Home, contentDescription = "Inicio")
+                }
+            }
+
             if (esNivelSuperior) {
                 Box {
                     IconButton(onClick = { menuAbierto = true }) {
@@ -89,13 +98,13 @@ fun BarraSuperior(
                         onDismissRequest = { menuAbierto = false }
                     ) {
                         DropdownMenuItem(
-                        text = { Text("Mi Biblioteca") },
+                        text = { Text("Nuevos estrenos") },
                         leadingIcon = {
-                            Icon(painterResource(id = R.drawable.ic_biblioteca), contentDescription = null)
+                            Icon(painterResource(id = R.drawable.ic_estrenos), contentDescription = null)
                         },
                         onClick = {
                             menuAbierto = false
-                            onBibioteca()
+                            onEstrenos()
                         }
                     )
                         DropdownMenuItem(

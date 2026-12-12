@@ -29,21 +29,25 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.rewndapp.repositories.AuthRepository
+import com.example.rewndapp.repositories.SerieRepository
 import com.example.rewndapp.routes.Rutas
 import com.example.rewndapp.routes.Rutas.ANADIR
 import com.example.rewndapp.routes.Rutas.DETALLE
 import com.example.rewndapp.routes.Rutas.EDITAR
 import com.example.rewndapp.routes.Rutas.ELIMINAR
+import com.example.rewndapp.routes.Rutas.ESTRENOS
 import com.example.rewndapp.routes.Rutas.PERFIL
 import com.example.rewndapp.routes.Rutas.esNivelSuperior
 import com.example.rewndapp.routes.Rutas.secciones
 import com.example.rewndapp.ui.barras.BarraInferior
-import com.example.rewndapp.ui.screens.BarraSuperior
+import com.example.rewndapp.ui.barras.BarraSuperior
 import com.example.rewndapp.ui.screens.PantallaAdicion
 import com.example.rewndapp.ui.screens.PantallaBiblioteca
 import com.example.rewndapp.ui.screens.PantallaBorrado
 import com.example.rewndapp.ui.screens.PantallaDetalle
+import com.example.rewndapp.ui.screens.PantallaDetalleEstreno
 import com.example.rewndapp.ui.screens.PantallaEdicion
+import com.example.rewndapp.ui.screens.PantallaEstrenos
 import com.example.rewndapp.ui.screens.PantallaLogin
 import com.example.rewndapp.ui.screens.PantallaRecuperar
 import com.example.rewndapp.ui.screens.PantallaRegistro
@@ -69,7 +73,11 @@ fun RewndApp(
     val entrada by navController.currentBackStackEntryAsState()
     val rutaActual = entrada?.destination?.route
     val rutaDetalle = rutaActual in Rutas.RUTAS_DETALLE
-    val seccionActual = if (rutaActual == Rutas.PERFIL) Rutas.PERFIL else Rutas.BIBLIOTECA
+    val seccionActual = when (rutaActual) {
+        Rutas.PERFIL -> Rutas.PERFIL
+        Rutas.ESTRENOS, Rutas.DETALLE_ESTRENO -> Rutas.ESTRENOS
+        else -> Rutas.BIBLIOTECA
+    }
     val correo = AuthRepository.correo()
 
     val destino = entrada?.destination
@@ -84,6 +92,7 @@ fun RewndApp(
             EDITAR -> "Editar progreso"
             ELIMINAR -> "Eliminar serie"
             PERFIL -> "Mi perfil"
+            ESTRENOS -> "Nuevos estrenos"
             else -> "Rewnd"
         }
     }
@@ -178,7 +187,8 @@ fun RewndApp(
                     BarraSuperior(
                         onAbrirMenu = { scope.launch { drawerState.open() } },
                         onBibioteca = { irASeccion(Rutas.BIBLIOTECA) },
-                        onPerfil = { irASeccion(Rutas.PERFIL) },
+                        onPerfil = { irASeccion(PERFIL) },
+                        onEstrenos = { irASeccion(ESTRENOS) },
                         onCerrarSesion = { authViewModel.onCerrarSesion() },
                         titulo = titulo(rutaActual),
                         onAtras = { navController.popBackStack() },
@@ -192,7 +202,8 @@ fun RewndApp(
                     BarraInferior(
                         seccionActual = seccionActual,
                         onBiblioteca = { irASeccion(Rutas.BIBLIOTECA) },
-                        onPerfil = { irASeccion(Rutas.PERFIL) }
+                        onPerfil = { irASeccion(Rutas.PERFIL) },
+                        onEstrenos = { irASeccion(Rutas.ESTRENOS) }
                     )
                 }
             }
@@ -381,6 +392,29 @@ fun RewndApp(
                                 }
                             },
                             onLimpiarError = { viewModel.onLimpiarError() }
+                        )
+                    }
+                }
+
+                composable(Rutas.ESTRENOS) {
+                    PantallaEstrenos(
+                        estrenos = SerieRepository.getEstrenos(),
+                        onSerieClick = { serie -> navController.navigate(Rutas.detalleEstreno(serie.id)) }
+                    )
+                }
+
+                composable(
+                    route = Rutas.DETALLE_ESTRENO,
+                    arguments = listOf(navArgument("id") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val id = backStackEntry.arguments?.getString("id")
+                    val serie = SerieRepository.getEstrenos().find { it.id == id }
+                    if (serie != null) {
+                        PantallaDetalleEstreno(
+                            serie = serie,
+                            onVolver = { navController.popBackStack() },
+                            yaEnBiblioteca = uiState.seriesList.any { it.titulo == serie.titulo },
+                            onAnadir = { viewModel.onAnadirEstreno(serie) }
                         )
                     }
                 }

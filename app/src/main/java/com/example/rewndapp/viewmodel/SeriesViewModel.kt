@@ -55,6 +55,16 @@ class SeriesViewModel : ViewModel() {
         )
     }
 
+    // Añadir un estreno a la biblioteca
+    fun onAnadirEstreno(serie: Serie) {
+        SerieRepository.addSerie(serie)
+        uiState = uiState.copy(
+            seriesList = SerieRepository.getSeries(),
+            estadoSerie = Estado.POR_VER,
+            mensaje = "Serie '${serie.titulo}' añadida a Por ver"
+        )
+    }
+
     // Guardar Serie
     fun onGuardarEdicion(estado: Estado, temporada: Int, terminada: Boolean, id: String): Boolean {
         val serie = uiState.seriesList.find{it.id == id} ?: return false

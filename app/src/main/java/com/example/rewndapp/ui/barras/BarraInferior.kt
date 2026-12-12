@@ -19,7 +19,8 @@ import com.example.rewndapp.ui.theme.TextoSecundario
 fun BarraInferior(
     seccionActual: String = Rutas.BIBLIOTECA,
     onBiblioteca: () -> Unit = {},
-    onPerfil: () -> Unit = {}
+    onPerfil: () -> Unit = {},
+    onEstrenos: () -> Unit = {}
 ) {
     NavigationBar(
         containerColor = FondoTarjeta,
@@ -36,6 +37,24 @@ fun BarraInferior(
                 )
             },
             label = { Text("Biblioteca") },
+            colors = NavigationBarItemDefaults.colors(
+                selectedIconColor = Color.Black,
+                selectedTextColor = Color.White,
+                indicatorColor = Naranja,
+                unselectedIconColor = TextoSecundario,
+                unselectedTextColor = TextoSecundario
+            )
+        )
+        NavigationBarItem(
+            selected = seccionActual == Rutas.ESTRENOS,
+            onClick = onEstrenos,
+            icon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_estrenos),
+                    contentDescription = "Nuevos estrenos"
+                )
+            },
+            label = { Text("Estrenos") },
             colors = NavigationBarItemDefaults.colors(
                 selectedIconColor = Color.Black,
                 selectedTextColor = Color.White,

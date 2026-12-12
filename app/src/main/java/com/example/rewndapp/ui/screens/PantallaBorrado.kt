@@ -28,11 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.rewndapp.R
 import com.example.rewndapp.model.Serie
 import com.example.rewndapp.repositories.SerieRepository
@@ -129,7 +131,12 @@ fun SerieABorrar(serie: Serie) {
                     .background(FondoCaratula),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Carátula", fontSize = 12.sp, color = TextoSecundario)
+                AsyncImage(
+                    model = serie.imagen,
+                    contentDescription = "Carátula de ${serie.titulo}",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
             }
             Column(
                 modifier = Modifier.weight(1f)
