@@ -16,6 +16,7 @@ object Rutas {
     const val ELIMINAR = "eliminar/{id}"
     const val EDITAR = "editar/{id}"
     const val PERFIL = "perfil"
+    const val ESTRENOS = "estrenos"
 
     fun detalle(id: String) = "detalle/$id"
     fun eliminar(id: String) = "eliminar/$id"
@@ -26,7 +27,8 @@ object Rutas {
 
     val secciones = listOf(
         Seccion(BIBLIOTECA, "Biblioteca", com.example.rewndapp.R.drawable.ic_biblioteca),
-        Seccion(PERFIL, "Perfil", com.example.rewndapp.R.drawable.ic_perfil)
+        Seccion(PERFIL, "Perfil", com.example.rewndapp.R.drawable.ic_perfil),
+        Seccion(ESTRENOS, "Nuevos Estrenos", com.example.rewndapp.R.drawable.ic_estrenos)
     )
 
     fun NavDestination?.esSeccion(seccion: Seccion): Boolean =

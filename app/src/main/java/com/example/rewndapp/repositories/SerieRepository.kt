@@ -2,6 +2,7 @@ package com.example.rewndapp.repositories
 
 import com.example.rewndapp.model.Estado
 import com.example.rewndapp.model.Serie
+import java.util.Calendar
 
 object SerieRepository {
     private val series = mutableListOf(
@@ -117,8 +118,56 @@ object SerieRepository {
         )
     )
 
+    // Series de ejemplo para la lista común(estrenos del año actual)
+    private val estrenos = listOf(
+        Serie(
+            titulo = "A Knight of the Seven Kingdoms",
+            anio = 2026,
+            generos = "Fantasía, aventura, drama",
+            pais = "Estados Unidos",
+            totalTemporadas = 1,
+            episodios = 6,
+            idioma = "Inglés",
+            sinopsis = "Un caballero de costumbres humildes y su joven escudero recorren los Siete Reinos en busca de aventuras.",
+            imagen = "",
+            estado = Estado.POR_VER
+        ),
+        Serie(
+            titulo = "Star Trek: Starfleet Academy",
+            anio = 2026,
+            generos = "Ciencia ficción, aventura, drama",
+            pais = "Estados Unidos",
+            totalTemporadas = 1,
+            episodios = 10,
+            idioma = "Inglés",
+            sinopsis = "Una nueva generación de cadetes aprende a convertirse en oficiales de la Flota Estelar mientras vive aventuras a través de la galaxia.",
+            imagen = "",
+            estado = Estado.POR_VER
+        ),
+        Serie(
+            titulo = "Agatha Christie's Seven Dials",
+            anio = 2026,
+            generos = "Misterio, crimen, drama",
+            pais = "Reino Unido",
+            totalTemporadas = 1,
+            episodios = 3,
+            idioma = "Inglés",
+            sinopsis = "Tras una muerte inesperada en una fiesta de campo, una joven investigadora descubre una conspiración y sigue la pista de los misteriosos Seven Dials.",
+            imagen = "",
+            estado = Estado.POR_VER
+        )
+    )
+
     fun getSeries(): List<Serie> {
         return series.toList()
+    }
+
+    fun getEstrenos(): List<Serie> {
+        val anioActual = Calendar.getInstance().get(Calendar.YEAR)
+        return estrenos
+            .filter { it.anio == anioActual }
+            .map{ estreno ->
+                series.find { it.titulo == estreno.titulo } ?: estreno }
     }
 
     fun addSerie(serie: Serie) {

@@ -28,12 +28,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.rewndapp.model.Serie
 import com.example.rewndapp.repositories.AuthRepository
+import com.example.rewndapp.repositories.SerieRepository
 import com.example.rewndapp.routes.Rutas
 import com.example.rewndapp.routes.Rutas.ANADIR
 import com.example.rewndapp.routes.Rutas.DETALLE
 import com.example.rewndapp.routes.Rutas.EDITAR
 import com.example.rewndapp.routes.Rutas.ELIMINAR
+import com.example.rewndapp.routes.Rutas.ESTRENOS
 import com.example.rewndapp.routes.Rutas.PERFIL
 import com.example.rewndapp.routes.Rutas.esNivelSuperior
 import com.example.rewndapp.routes.Rutas.secciones
@@ -44,6 +47,7 @@ import com.example.rewndapp.ui.screens.PantallaBiblioteca
 import com.example.rewndapp.ui.screens.PantallaBorrado
 import com.example.rewndapp.ui.screens.PantallaDetalle
 import com.example.rewndapp.ui.screens.PantallaEdicion
+import com.example.rewndapp.ui.screens.PantallaEstrenos
 import com.example.rewndapp.ui.screens.PantallaLogin
 import com.example.rewndapp.ui.screens.PantallaRecuperar
 import com.example.rewndapp.ui.screens.PantallaRegistro
@@ -84,6 +88,7 @@ fun RewndApp(
             EDITAR -> "Editar progreso"
             ELIMINAR -> "Eliminar serie"
             PERFIL -> "Mi perfil"
+            ESTRENOS -> "Nuevos estrenos"
             else -> "Rewnd"
         }
     }
@@ -192,7 +197,8 @@ fun RewndApp(
                     BarraInferior(
                         seccionActual = seccionActual,
                         onBiblioteca = { irASeccion(Rutas.BIBLIOTECA) },
-                        onPerfil = { irASeccion(Rutas.PERFIL) }
+                        onPerfil = { irASeccion(Rutas.PERFIL) },
+                        onEstrenos = { irASeccion(Rutas.ESTRENOS) }
                     )
                 }
             }
@@ -383,6 +389,13 @@ fun RewndApp(
                             onLimpiarError = { viewModel.onLimpiarError() }
                         )
                     }
+                }
+
+                composable(Rutas.ESTRENOS) {
+                    PantallaEstrenos(
+                        estrenos = SerieRepository.getEstrenos(),
+                        onSerieClick = { serie -> navController.navigate(Rutas.detalle(serie.id)) }
+                    )
                 }
             }
 
