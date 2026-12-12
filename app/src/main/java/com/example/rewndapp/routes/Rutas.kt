@@ -17,10 +17,12 @@ object Rutas {
     const val EDITAR = "editar/{id}"
     const val PERFIL = "perfil"
     const val ESTRENOS = "estrenos"
+    const val DETALLE_ESTRENO = "detalle_estreno/{id}"
 
     fun detalle(id: String) = "detalle/$id"
     fun eliminar(id: String) = "eliminar/$id"
     fun editar(id: String) = "editar/$id"
+    fun detalleEstreno(id: String) = "detalle_estreno/$id"
 
 
     data class Seccion(val ruta: String, val nombre: String, val icono: Int)
@@ -38,6 +40,6 @@ object Rutas {
         secciones.any { this.esSeccion(it) }
 
     // las utilizaré para poner la flecha de volver
-    val RUTAS_DETALLE = listOf(DETALLE, ANADIR, EDITAR, ELIMINAR)
+    val RUTAS_DETALLE = listOf(DETALLE, ANADIR, EDITAR, ELIMINAR, DETALLE_ESTRENO)
 
 }
