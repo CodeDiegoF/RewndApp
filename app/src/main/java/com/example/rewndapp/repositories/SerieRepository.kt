@@ -29,7 +29,7 @@ object SerieRepository {
             episodios = 19,
             idioma = "Inglés",
             sinopsis = "Los empleados de una empresa se someten a un procedimiento que separa sus recuerdos del trabajo de los de su vida personal.",
-            imagen = "https://image.tmdb.org/t/p/w500/lFf6LLrQqEBthJryj7B0Qy9e6uK.jpg",
+            imagen = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw5_9Fvdo-a5kuHwj_AlSo1EZoGeY4Fgot7IVCjnDZzg&s=10",
             estado = Estado.VIENDO,
             temporadasTerminadas = 0,
             temporadaEnCurso = 1
@@ -57,7 +57,7 @@ object SerieRepository {
             episodios = 12,
             idioma = "Alemán",
             sinopsis = "Tres guerreros unen sus destinos en la batalla que enfrentará a las tribus germanas contra Roma.",
-            imagen = "https://image.tmdb.org/t/p/w500/9s0a2q3fQhQ6Fqj8V8Y7uJ5w4xK.jpg",
+            imagen = "https://image.tmdb.org/t/p/w342/r3cUaeLUGT8c0YIR8qCDDH2iJSU.jpg",
             estado = Estado.VIENDO,
             temporadasTerminadas = 0,
             temporadaEnCurso = 1
@@ -71,7 +71,7 @@ object SerieRepository {
             episodios = 30,
             idioma = "Inglés",
             sinopsis = "Los habitantes de un pueblo misterioso buscan una salida mientras sobreviven a criaturas nocturnas.",
-            imagen = "https://image.tmdb.org/t/p/w500/2wq7r9e6f4a8v3x1c5z0m6n2b7k.jpg",
+            imagen = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1_Z9V_fpl8A7TPENkZBkoZvwuRJrTS4-k8MbIFo6GOA&s=10",
             estado = Estado.VIENDO,
             temporadasTerminadas = 1,
             temporadaEnCurso = 2
@@ -89,7 +89,7 @@ object SerieRepository {
             episodios = 28,
             idioma = "Inglés",
             sinopsis = "Un joven chef regresa a Chicago para hacerse cargo del restaurante familiar y transformarlo junto a su equipo.",
-            imagen = "https://image.tmdb.org/t/p/w500/sHFlbKS3WLqDym8gAPm2fhp5i3x.jpg",
+            imagen = "https://i.pinimg.com/736x/74/d0/3c/74d03c5c4cc15f6edd7e77a24ed02b9a.jpg",
             estado = Estado.POR_VER
         ),
         Serie(
@@ -101,7 +101,7 @@ object SerieRepository {
             episodios = 140,
             idioma = "Inglés",
             sinopsis = "Tres hermanos osos intentan encajar en la vida humana en San Francisco.",
-            imagen = "",
+            imagen = "https://es.web.img3.acsta.net/pictures/15/09/02/15/43/027663.jpg",
             estado = Estado.POR_VER
         ),
         Serie(
@@ -129,7 +129,7 @@ object SerieRepository {
             episodios = 6,
             idioma = "Inglés",
             sinopsis = "Un caballero de costumbres humildes y su joven escudero recorren los Siete Reinos en busca de aventuras.",
-            imagen = "",
+            imagen = "https://m.media-amazon.com/images/M/MV5BYzg4M2U3YWMtMWY4MS00MzFkLTk2ZWQtOThiOGYxZDEyMGQ2XkEyXkFqcGc@._V1_.jpg",
             estado = Estado.POR_VER
         ),
         Serie(
@@ -141,7 +141,7 @@ object SerieRepository {
             episodios = 10,
             idioma = "Inglés",
             sinopsis = "Una nueva generación de cadetes aprende a convertirse en oficiales de la Flota Estelar mientras vive aventuras a través de la galaxia.",
-            imagen = "",
+            imagen = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnuqXZpTmEXPS52YBpjgN1PwkwFn-CqJseLKD9tgA0Ag&s=10",
             estado = Estado.POR_VER
         ),
         Serie(
@@ -153,7 +153,7 @@ object SerieRepository {
             episodios = 3,
             idioma = "Inglés",
             sinopsis = "Tras una muerte inesperada en una fiesta de campo, una joven investigadora descubre una conspiración y sigue la pista de los misteriosos Seven Dials.",
-            imagen = "",
+            imagen = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcD1C5_UMlvR_tHL6fOXlOZfvI8-AqgLGPboMzjmGFQQ&s=10",
             estado = Estado.POR_VER
         )
     )
