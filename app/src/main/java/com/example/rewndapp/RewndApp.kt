@@ -1,5 +1,6 @@
 package com.example.rewndapp
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
@@ -419,7 +420,9 @@ fun RewndApp(
                     }
                 }
             }
-
+        }
+        BackHandler(enabled = drawerState.isOpen) {
+            scope.launch { drawerState.close() }
         }
     }
 }
